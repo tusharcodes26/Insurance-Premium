@@ -1,0 +1,25 @@
+from typing import Dict
+
+from pydantic import BaseModel, Field
+
+
+class PredictionResponse(BaseModel):
+    predicted_category: str = Field(
+        ...,
+        description="The predicted insurance premium category",
+        json_schema_extra={"example": "High"},
+    )
+
+    confidence: float = Field(
+        ...,
+        description="Model's confidence score for the predicted class (range: 0 to 1)",
+        json_schema_extra={"example": 0.8432},
+    )
+
+    class_probabilities: Dict[str, float] = Field(
+        ...,
+        description="Probability distribution across all possible classes",
+        json_schema_extra={
+            "example": {"Low": 0.01, "Medium": 0.15, "High": 0.84}
+        },
+    )
